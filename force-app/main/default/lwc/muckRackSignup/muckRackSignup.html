@@ -1,0 +1,157 @@
+<!--
+  @description       : 
+  @author            : S.T
+  @group             : 
+  @last modified on  : 09-26-2025
+  @last modified by  : S.T
+-->
+<template>
+
+    <div class="pricing-container">
+
+        <div class="gridContainer">
+            <div class={tableCssClass}>
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Starter<br /><span class="plan-desc">(Basic access)</span></th>
+                            <th class="highlight">Standard<br /><span class="plan-desc">(Most popular)</span></th>
+                            <th>Premier<br /><span class="plan-desc">(Most flexible)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Pricing row -->
+                        <tr class="price-row">
+                            <td class="feature-col">Price</td>
+                            <td class="plan-price">$5,000/yr</td>
+                            <td class="plan-price">$10,000/yr</td>
+                            <td class="plan-price">Custom</td>
+                        </tr>
+
+                        <!-- Feature rows -->
+                        <tr>
+                            <td class="feature-col">Search people & outlets</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Build and manage media lists</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Pitching incl. integrations</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">AI-powered recommendations</td>
+                            <td></td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-col">Media list exports</td>
+                            <td>Limited</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td></td>
+                            <td>
+                                <lightning-button variant="brand" label="Select" data-id="01tKc000000C7RHIA0"
+                                    onclick={handleSelectBundle}>
+                                </lightning-button>
+                            </td>
+                            <td>
+                                <lightning-button variant="brand" label="Select" data-id="01tKc000000C7RIIA0"
+                                    onclick={handleSelectBundle}>
+                                </lightning-button>
+                            </td>
+                            <td>
+                                <lightning-button variant="neutral" label="Get in Touch" onclick={handleGetInTouch}>
+                                </lightning-button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <!-- Signup form appears only if Starter/Standard selected -->
+            <template if:true={selectedBundle}>
+                <div class="signup-form grid-box-right">
+                    <div if:false={totalAmount}>
+                        <h3 class="selection">You selected: {selectedBundle.name}
+                        </h3>
+
+                        <lightning-input type="number" label="# of Licenses" min="1" value={quantity}
+                            onchange={handleQuantityChange}>
+                        </lightning-input>
+
+                        <div class="addons">
+                            <h4>Optional Add-ons</h4>
+                            <template for:each={addOns} for:item="addon">
+                                <lightning-input key={addon.id} type="checkbox" label={addon.name} data-id={addon.id}
+                                    onchange={handleAddonChange}>
+                                </lightning-input>
+                            </template>
+                        </div>
+
+                        <lightning-input type="text" label="Your Name" value={buyerName} onchange={handleInputChange}
+                            data-field="buyerName" required>
+                        </lightning-input>
+
+                        <lightning-input type="email" label="Email Address" value={buyerEmail}
+                            onchange={handleInputChange} data-field="buyerEmail" required>
+                        </lightning-input>
+
+                        <lightning-input type="text" label="Company" value={buyerCompany} onchange={handleInputChange}
+                            data-field="buyerCompany" required>
+                        </lightning-input>
+
+                        <div class="slds-align_absolute-center">
+                            <lightning-button class="start-btn slds-text-align_center" variant="brand" label="Continue"
+                                onclick={handleContinue}>
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <div if:true={totalAmount}>
+                        <h2 class="title">You're Almost There!</h2>
+                    </div>
+                    <div class="paynow-section subtitle" if:true={totalAmount}>
+                        <p class="slds-p-top_x-small">Selected Plan: {selectedBundle.name}</p>
+                        <p class="slds-p-vertical_x-small">Total Amount: &nbsp;
+                            <lightning-formatted-number value={totalAmount} format-style="currency"
+                                currency-code="USD"></lightning-formatted-number>
+                            / Year
+                        </p>
+                        <div class="slds-align_absolute-center">
+                            <lightning-button class="start-btn slds-p-top_x-small slds-text-align_center"
+                                variant="brand" label="Pay Now" onclick={handlePayNow}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Feedback -->
+        <template if:true={loading}>
+            <div class="spinner-overlay">
+                <lightning-spinner alternative-text="Processing..." size="large" variant="brand">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Errors -->
+        <template if:true={error}>
+            <p class="error">{error}</p>
+        </template>
+    </div>
+</template>
